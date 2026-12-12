@@ -18,22 +18,23 @@
         "entity.LivingEntityMixin",
         "entity.ShearableEntityMixin",
       "entity.ShearDispenseBehaviorMixin",
-      "player.AbstractContainerMenuMixin",
       "player.ConnectionMixin",
+      "player.ResultContainerMixin",
       "player.FoodDataMixin",
         "player.ItemEntityMixin",
       "player.PlayerListMixin",
-      "player.ResultContainerMixin",
+      "player.AbstractContainerMenuMixin",
       "player.ServerCommonPacketListenerImplMixin",
-      "player.ServerGamePacketListenerImplMixin",
-      "player.ServerPlayerGameModeMixin",
       "player.ServerPlayerMixin",
+      "player.ServerPlayerGameModeMixin",
+      "player.ServerGamePacketListenerImplMixin",
         "projectile.BowItemMixin",
       "projectile.ProjectileMixin",
       "projectile.ProjectileWeaponItemMixin",
       "world.BlockBehaviourMixin",
       "world.BlockStateBaseMixin",
         "world.EnderEyeItemMixin",
+      "world.ServerExplosionMixin",
         "world.FireworkRocketEntityMixin",
       "world.FlowingFluidMixin",
         "world.FluidStateMixin",
@@ -41,12 +42,11 @@
         "world.FrostedIceBlockMixin",
         "world.IceBlockMixin",
       "world.PortalShapeMixin",
-      "world.ServerExplosionMixin",
       "world.ServerLevelMixin",
         "world.TntBlockMixin",
         "world.WitherSkullBlockMixin"
     ],
     "injectors": {
-      "defaultRequire": 1
-    }
+        "defaultRequire": 1
+  }
 }
