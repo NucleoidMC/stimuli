@@ -5,7 +5,6 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import xyz.nucleoid.stimuli.Stimuli;
-import xyz.nucleoid.stimuli.event.EventResult;
 import xyz.nucleoid.stimuli.event.block.BlockDropItemsEvent;
 
 import java.util.List;
@@ -15,7 +14,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -29,26 +27,9 @@ public class BlockMixin {
     private static void dropStacks(
             List<ItemStack> stacks,
             Consumer<ItemStack> action,
-            BlockState state, Level level, BlockPos pos, BlockEntity blockEntity, Entity entity, ItemStack stack
+            BlockState state, Level level, BlockPos pos, BlockEntity blockEntity, Entity breaker, ItemStack tool
     ) {
-        handleDropStacks(stacks, action, state, level, pos, entity);
-    }
-
-
-    @Redirect(
-            method = "dropResources(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/LevelAccessor;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/entity/BlockEntity;)V",
-            at = @At(value = "INVOKE", target = "Ljava/util/List;forEach(Ljava/util/function/Consumer;)V")
-    )
-    private static void dropStacks(List<ItemStack> stacks, Consumer<ItemStack> action, BlockState state, LevelAccessor level, BlockPos pos) {
-        handleDropStacks(stacks, action, state, (Level) level, pos, null);
-    }
-
-    @Redirect(
-            method = "dropResources(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;)V",
-            at = @At(value = "INVOKE", target = "Ljava/util/List;forEach(Ljava/util/function/Consumer;)V")
-    )
-    private static void dropStacks(List<ItemStack> stacks, Consumer<ItemStack> action, BlockState state, Level level, BlockPos pos) {
-        handleDropStacks(stacks, action, state, level, pos, null);
+        handleDropStacks(stacks, action, state, level, pos, breaker);
     }
 
     @Unique
