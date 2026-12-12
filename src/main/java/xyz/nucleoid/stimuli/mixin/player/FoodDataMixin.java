@@ -34,7 +34,7 @@ public class FoodDataMixin {
         }
     }
 
-    @Inject(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerPlayer;heal(F)V", shift = At.Shift.BEFORE, ordinal = 0), cancellable = true)
+    @Inject(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerPlayer;healNaturally(F)V", shift = At.Shift.BEFORE, ordinal = 0), cancellable = true)
     private void attemptRegeneration(ServerPlayer player, CallbackInfo ci, @Local Difficulty difficulty, @Local boolean naturalRegeneration, @Local float amount) {
         try (var invokers = Stimuli.select().forEntity(player)) {
             var result = invokers.get(PlayerRegenerateEvent.EVENT)
@@ -46,7 +46,7 @@ public class FoodDataMixin {
         }
     }
 
-    @Inject(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerPlayer;heal(F)V", shift = At.Shift.BEFORE, ordinal = 1), cancellable = true)
+    @Inject(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerPlayer;healNaturally(F)V", shift = At.Shift.BEFORE, ordinal = 1), cancellable = true)
     private void attemptSecondaryRegeneration(ServerPlayer player, CallbackInfo ci) {
         try (var invokers = Stimuli.select().forEntity(player)) {
             var result = invokers.get(PlayerRegenerateEvent.EVENT)
