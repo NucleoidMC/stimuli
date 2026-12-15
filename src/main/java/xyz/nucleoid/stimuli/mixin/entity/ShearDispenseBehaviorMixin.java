@@ -4,7 +4,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.dispenser.ShearsDispenseItemBehavior;
+import net.minecraft.core.dispenser.ShearDispenseBehavior;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Shearable;
 import org.spongepowered.asm.mixin.Mixin;
@@ -13,8 +13,8 @@ import xyz.nucleoid.stimuli.Stimuli;
 import xyz.nucleoid.stimuli.event.EventResult;
 import xyz.nucleoid.stimuli.event.entity.EntityShearEvent;
 
-@Mixin(ShearsDispenseItemBehavior.class)
-public class ShearsDispenseItemBehaviorMixin {
+@Mixin(ShearDispenseBehavior.class)
+public class ShearDispenseBehaviorMixin {
     @WrapOperation(
             method = "tryShearEntity",
             at = @At(
